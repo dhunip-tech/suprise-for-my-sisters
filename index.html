@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>For Ammu &amp; Mochi 💕 | Digital Love Cards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --color-text-primary: #1a1a1a;
+      --color-text-secondary: #555;
+      --color-text-tertiary: #999;
+      --color-background-primary: #ffffff;
+      --color-background-secondary: #f7f7f7;
+      --color-border-secondary: #e0e0e0;
+      --color-border-tertiary: #ebebeb;
+      --border-radius-lg: 16px;
+      --border-radius-md: 10px;
+    }
+
+    /* ── FALLING EMOJIS LAYER ── */
+    #fallingCanvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .fall-emoji {
+      position: absolute;
+      top: -60px;
+      font-size: 22px;
+      animation: fallingDown linear infinite;
+      opacity: 0;
+      user-select: none;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 6px rgba(200,100,150,0.18));
+    }
+    @keyframes fallingDown {
+      0%   { opacity: 0;   transform: translateY(-60px) rotate(0deg) scale(0.7); }
+      8%   { opacity: 0.9; }
+      85%  { opacity: 0.7; }
+      100% { opacity: 0;   transform: translateY(110vh) rotate(360deg) scale(1.1); }
+    }
+
+    /* ── BACKGROUND SVG DECORATIONS ── */
+    #bgDecor {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: #fdf6f9;
+      color: var(--color-text-primary);
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Subtle gradient mesh background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 15% 10%, rgba(251,234,240,0.9) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 85% 85%, rgba(238,237,254,0.7) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 70% at 50% 50%, rgba(225,245,238,0.4) 0%, transparent 70%),
+        #fdf6f9;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* ── SURPRISE LANDING ── */
+    #surpriseLanding {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+    .surprise-label {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--color-text-tertiary);
+      margin-bottom: 10px;
+      font-family: 'Lato', sans-serif;
+    }
+    .surprise-box-wrap {
+      cursor: pointer;
+      margin: 1.5rem 0;
+    }
+    .surprise-box {
+      width: 160px;
+      height: 160px;
+      border-radius: var(--border-radius-lg);
+      border: 0.5px solid #F4C0D1;
+      background: rgba(251,234,240,0.9);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.18s, box-shadow 0.18s;
+      position: relative;
+      box-shadow: 0 4px 32px rgba(200,100,140,0.12), 0 1px 8px rgba(200,100,140,0.08);
+    }
+    .surprise-box:hover {
+      transform: scale(1.06);
+      box-shadow: 0 8px 48px rgba(200,100,140,0.2), 0 2px 16px rgba(200,100,140,0.12);
+    }
+    .surprise-box .bow { font-size: 40px; line-height: 1; display: block; }
+    .surprise-box .box-label {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 13px;
+      color: #72243E;
+    }
+    .surprise-hint {
+      font-size: 12px;
+      color: var(--color-text-tertiary);
+      font-family: 'Lato', sans-serif;
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      justify-content: center;
+    }
+
+    @keyframes bounceIn {
+      0%   { opacity: 0; transform: scale(0.5); }
+      60%  { transform: scale(1.08); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes popBow {
+      0%   { transform: rotate(0) scale(1); }
+      30%  { transform: rotate(-10deg) scale(1.2); }
+      60%  { transform: rotate(8deg) scale(1.15); }
+      100% { transform: rotate(0) scale(1); }
+    }
+    .pop-bow { animation: popBow 0.45s ease both; }
+
+    /* Gentle pulse on landing box */
+    @keyframes gentlePulse {
+      0%, 100% { box-shadow: 0 4px 32px rgba(200,100,140,0.12); }
+      50%       { box-shadow: 0 4px 48px rgba(200,100,140,0.28); }
+    }
+    .surprise-box { animation: gentlePulse 2.5s ease-in-out infinite; }
+    .surprise-box:hover { animation: none; }
+
+    /* ── MAIN PAGE ── */
+    #mainPage {
+      display: none;
+      padding: 2rem 1rem 3rem;
+      text-align: center;
+      position: relative;
+      font-family: 'Lato', sans-serif;
+      z-index: 2;
+    }
+    .header { margin-bottom: 1.5rem; }
+    .header-sub {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--color-text-tertiary);
+      margin-bottom: 8px;
+    }
+    .header-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 500;
+      color: var(--color-text-primary);
+      line-height: 1.35;
+    }
+    .header-title em { font-style: italic; color: #993556; }
+    .bus-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: #854F0B;
+      background: rgba(250,238,218,0.9);
+      border: 0.5px solid #FAC775;
+      border-radius: 99px;
+      padding: 4px 14px;
+      backdrop-filter: blur(4px);
+    }
+    .hint {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--color-text-tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    /* ── TABS ── */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .tab {
+      font-size: 13px;
+      padding: 7px 20px;
+      border-radius: 99px;
+      border: 0.5px solid var(--color-border-secondary);
+      background: rgba(255,255,255,0.6);
+      backdrop-filter: blur(6px);
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      font-family: 'Lato', sans-serif;
+      transition: all 0.2s;
+    }
+    .tab.active-ammu  { background: rgba(251,234,240,0.9); border-color: #F4C0D1; color: #72243E; }
+    .tab.active-mochi { background: rgba(238,237,254,0.9); border-color: #CECBF6; color: #3C3489; }
+    .tab.active-both  { background: rgba(225,245,238,0.9); border-color: #9FE1CB; color: #085041; }
+
+    /* ── CARDS GRID ── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 14px;
+      margin-bottom: 1.5rem;
+    }
+    @media (max-width: 400px) {
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .card-wrap { perspective: 800px; height: 186px; cursor: pointer; }
+    .card-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+    .card-wrap.flipped .card-inner { transform: rotateY(180deg); }
+
+    .card-front, .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--border-radius-lg);
+      border: 0.5px solid var(--color-border-tertiary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .card-front {
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 16px rgba(200,100,140,0.07);
+      transition: box-shadow 0.2s;
+    }
+    .card-wrap:hover .card-front {
+      box-shadow: 0 6px 28px rgba(200,100,140,0.14);
+    }
+    .back-ammu  { background: rgba(251,234,240,0.95); border-color: #F4C0D1; transform: rotateY(180deg); }
+    .back-mochi { background: rgba(238,237,254,0.95); border-color: #CECBF6; transform: rotateY(180deg); }
+    .back-both  { background: rgba(225,245,238,0.95); border-color: #9FE1CB; transform: rotateY(180deg); }
+
+    .card-num   { font-size: 11px; letter-spacing: 0.12em; color: var(--color-text-tertiary); margin-bottom: 7px; }
+    .card-icon  { font-size: 26px; margin-bottom: 8px; line-height: 1; }
+    .card-label { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 500; color: var(--color-text-primary); line-height: 1.35; }
+
+    .who-badge  { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; font-weight: 400; }
+    .badge-ammu { color: #993556; }
+    .badge-mochi{ color: #534AB7; }
+    .badge-both { color: #0F6E56; }
+
+    .card-back-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 12.5px;
+      line-height: 1.6;
+      text-align: center;
+    }
+    .back-ammu  .card-back-text { color: #72243E; }
+    .back-mochi .card-back-text { color: #3C3489; }
+    .back-both  .card-back-text { color: #085041; }
+
+    .back-heart { margin-top: 9px; font-size: 14px; }
+    .back-ammu  .back-heart { color: #993556; }
+    .back-mochi .back-heart { color: #534AB7; }
+    .back-both  .back-heart { color: #1D9E75; }
+
+    /* ── COUNTER & BUTTONS ── */
+    .counter { font-size: 12px; color: var(--color-text-tertiary); margin-bottom: 1rem; }
+    .counter span { font-weight: 500; color: #993556; }
+
+    .shuffle-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      padding: 7px 16px;
+      border-radius: var(--border-radius-md);
+      border: 0.5px solid var(--color-border-secondary);
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(6px);
+      color: var(--color-text-primary);
+      cursor: pointer;
+      font-family: 'Lato', sans-serif;
+      transition: all 0.2s;
+    }
+    .btn-action:hover { background: rgba(247,247,247,0.9); }
+    .btn-pink { background: rgba(251,234,240,0.9); border-color: #F4C0D1; color: #72243E; }
+    .btn-pink:hover { background: rgba(244,192,209,0.7); }
+
+    .all-open-msg {
+      display: none;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 14px;
+      color: #0F6E56;
+      margin-top: 1rem;
+      padding: 1rem 1.25rem;
+      border: 0.5px solid #9FE1CB;
+      border-radius: var(--border-radius-lg);
+      background: rgba(225,245,238,0.9);
+      backdrop-filter: blur(8px);
+    }
+
+    /* ── FLOATING HEARTS ── */
+    .fheart {
+      position: absolute;
+      font-size: 15px;
+      animation: floatUp 2s ease-out forwards;
+      opacity: 0;
+      pointer-events: none;
+    }
+    @keyframes floatUp {
+      0%   { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-70px) scale(0.4); }
+    }
+
+    @keyframes revealPage {
+      0%   { opacity: 0; transform: scale(0.93); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .reveal-anim { animation: revealPage 0.5s cubic-bezier(0.4, 0.2, 0.2, 1) both; }
+
+    /* ── CLOSING NOTE ── */
+    .closing-note {
+      margin-top: 2.5rem;
+      padding: 1.75rem 1.5rem;
+      border-radius: var(--border-radius-lg);
+      background: rgba(251,234,240,0.85);
+      border: 0.5px solid #F4C0D1;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 32px rgba(200,100,140,0.10);
+    }
+    .closing-note::before {
+      content: '';
+      position: absolute;
+      top: -18px; right: -18px;
+      width: 80px; height: 80px;
+      background: #F4C0D1;
+      border-radius: 50%;
+      opacity: 0.25;
+    }
+    .closing-note::after {
+      content: '';
+      position: absolute;
+      bottom: -22px; left: -14px;
+      width: 60px; height: 60px;
+      background: #FAC775;
+      border-radius: 50%;
+      opacity: 0.2;
+    }
+    .closing-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1.25rem;
+      justify-content: center;
+    }
+    .closing-divider span { font-size: 18px; }
+    .closing-divider hr  { flex: 1; border: none; border-top: 0.5px solid #F4C0D1; max-width: 60px; }
+    .closing-main {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: #72243E;
+      line-height: 1.7;
+      margin-bottom: 0.85rem;
+    }
+    .closing-sub {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 14px;
+      color: #993556;
+      opacity: 0.85;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+    .closing-sig {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #D4537E;
+      font-family: 'Lato', sans-serif;
+    }
+
+    /* Instagram link share suggestion */
+    .share-note {
+      text-align: center;
+      font-size: 10px;
+      margin-top: 1.2rem;
+      color: #b38b9b;
+      font-family: monospace;
+      background: rgba(255,255,240,0.5);
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 40px;
+      backdrop-filter: blur(4px);
+    }
+    .footer-share {
+      display: flex;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- BACKGROUND DECORATIONS -->
+<div id="bgDecor">
+  <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <radialGradient id="g1" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#F4C0D1" stop-opacity="0.35"/>
+        <stop offset="100%" stop-color="#F4C0D1" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="g2" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#CECBF6" stop-opacity="0.3"/>
+        <stop offset="100%" stop-color="#CECBF6" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="g3" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#9FE1CB" stop-opacity="0.25"/>
+        <stop offset="100%" stop-color="#9FE1CB" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="8%" cy="12%" r="160" fill="url(#g1)" style="animation: shimmer 5s ease-in-out infinite;"/>
+    <circle cx="92%" cy="88%" r="180" fill="url(#g2)" style="animation: shimmer 6s ease-in-out infinite 1s;"/>
+    <circle cx="50%" cy="50%" r="200" fill="url(#g3)" style="animation: shimmer 7s ease-in-out infinite 2s;"/>
+    <circle cx="85%" cy="15%" r="120" fill="url(#g1)" style="animation: shimmer 4s ease-in-out infinite 0.5s;"/>
+    <circle cx="15%" cy="85%" r="100" fill="url(#g2)" style="animation: shimmer 5.5s ease-in-out infinite 1.5s;"/>
+    <g style="animation: gentleFloat 8s ease-in-out infinite; transform-origin: 80px 80px;">
+      <g opacity="0.12" stroke="#C06080" fill="none" stroke-width="0.8">
+        <ellipse cx="80" cy="45" rx="14" ry="28" transform="rotate(0 80 80)"/>
+        <ellipse cx="80" cy="45" rx="14" ry="28" transform="rotate(45 80 80)"/>
+        <ellipse cx="80" cy="45" rx="14" ry="28" transform="rotate(90 80 80)"/>
+        <ellipse cx="80" cy="45" rx="14" ry="28" transform="rotate(135 80 80)"/>
+        <ellipse cx="80" cy="45" rx="14" ry="28" transform="rotate(180 80 80)"/>
+        <ellipse cx="80" cy="45" rx="14" ry="28" transform="rotate(225 80 80)"/>
+        <ellipse cx="80" cy="45" rx="14" ry="28" transform="rotate(270 80 80)"/>
+        <ellipse cx="80" cy="45" rx="14" ry="28" transform="rotate(315 80 80)"/>
+        <circle cx="80" cy="80" r="7"/>
+      </g>
+    </g>
+    <g opacity="0.09" stroke="#8070C0" fill="none" stroke-width="0.7" transform="translate(750, 20)" style="animation: slowRotate 40s linear infinite; transform-origin: 60px 60px;">
+      <polygon points="60,10 110,60 60,110 10,60" />
+      <polygon points="60,25 95,60 60,95 25,60" />
+      <polygon points="60,40 80,60 60,80 40,60" />
+      <line x1="10" y1="60" x2="110" y2="60"/>
+      <line x1="60" y1="10" x2="60" y2="110"/>
+    </g>
+    <g opacity="0.10" stroke="#1D9E75" fill="none" stroke-width="0.8" transform="translate(20, 700)" style="animation: gentleFloat 10s ease-in-out infinite 2s;">
+      <path d="M0,60 Q30,-20 60,60 Q30,140 0,60Z"/>
+      <path d="M15,60 Q30,0 45,60 Q30,120 15,60Z"/>
+      <path d="M25,60 Q30,20 35,60 Q30,100 25,60Z"/>
+      <path d="M-20,60 Q30,-60 80,60 Q30,180 -20,60Z"/>
+    </g>
+    <g opacity="0.08" stroke="#D4537E" fill="none" stroke-width="0.7" transform="translate(760, 680)" style="animation: slowRotateRev 60s linear infinite; transform-origin: 40px 40px;">
+      <line x1="40" y1="0"  x2="40" y2="80"/>
+      <line x1="0"  y1="40" x2="80" y2="40"/>
+      <line x1="12" y1="12" x2="68" y2="68"/>
+      <line x1="68" y1="12" x2="12" y2="68"/>
+      <line x1="5"  y1="30" x2="75" y2="50"/>
+      <line x1="5"  y1="50" x2="75" y2="30"/>
+      <line x1="30" y1="5"  x2="50" y2="75"/>
+      <line x1="50" y1="5"  x2="30" y2="75"/>
+      <circle cx="40" cy="40" r="30"/>
+      <circle cx="40" cy="40" r="20"/>
+      <circle cx="40" cy="40" r="10"/>
+    </g>
+  </svg>
+</div>
+
+<div id="fallingCanvas"></div>
+
+<!-- SURPRISE LANDING -->
+<div id="surpriseLanding">
+  <p class="surprise-label">a little something for you 🎀</p>
+  <div class="surprise-box-wrap" onclick="openSurprise()" aria-label="Click to open the surprise">
+    <div class="surprise-box" id="surpriseBox">
+      <span class="bow" id="bowEmoji">🎁</span>
+      <span class="box-label">tap to open</span>
+    </div>
+  </div>
+  <p class="surprise-hint">🤫 something special is inside</p>
+</div>
+
+<!-- MAIN PAGE -->
+<div id="mainPage">
+  <div class="header">
+    <p class="header-sub">sisters from another mother 💕</p>
+    <h1 class="header-title">For <em>Ammu</em> &amp; <em>Mochi</em> —<br>reasons I like you the most</h1>
+    <div style="display:flex;justify-content:center;margin-top:10px">
+      <span class="bus-tag">🚌 2 years on the same school bus</span>
+    </div>
+    <p class="hint">👆 tap a card to reveal</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active-both" onclick="filterCards('both')" id="tab-both">All three</button>
+    <button class="tab" onclick="filterCards('ammu')"  id="tab-ammu">Ammu</button>
+    <button class="tab" onclick="filterCards('mochi')" id="tab-mochi">Mochi</button>
+  </div>
+
+  <div class="cards-grid" id="grid"></div>
+  <div class="all-open-msg" id="allMsg">You opened every single one. Ammu &amp; Mochi are so lucky to have you. 🌸</div>
+  <p class="counter" id="counter">Opened <span id="opened">0</span> of <span id="total">0</span></p>
+
+  <div class="shuffle-row">
+    <button class="btn-action" onclick="shuffleAll()">🔀 shuffle</button>
+    <button class="btn-action btn-pink" onclick="openAll()">💖 open all</button>
+    <button class="btn-action" onclick="resetAll()">🔄 reset</button>
+  </div>
+
+  <div class="closing-note">
+    <div class="closing-divider">
+      <hr><span>🌸</span><hr>
+    </div>
+    <p class="closing-main">"Thank you for being with me in my tougher times."</p>
+    <p class="closing-sub">I'm so lucky to have you both. 💗</p>
+    <p class="closing-sig">with all my love — always</p>
+  </div>
+  <div class="footer-share">
+    <div class="share-note">✨ made with love — share this link with Ammu & Mochi ✨</div>
+  </div>
+</div>
+
+<script>
+/* Falling emojis */
+const FALL_EMOJIS = [
+  '🌸','🌺','🌼','🌻','🌷','🌹','💐','🍀','🌿','🪷',
+  '💕','💗','💖','💝','💘','💞','✨','⭐','🌟','💫','🦋','🌙','🍃','🎀','🫧','🌈'
+];
+const canvasDiv = document.getElementById('fallingCanvas');
+function spawnFallingEmoji() {
+  const el = document.createElement('span');
+  el.className = 'fall-emoji';
+  el.textContent = FALL_EMOJIS[Math.floor(Math.random() * FALL_EMOJIS.length)];
+  const size   = 14 + Math.random() * 18;
+  const left   = Math.random() * 98;
+  const dur    = 7 + Math.random() * 10;
+  const delay  = Math.random() * 4;
+  el.style.cssText = `font-size: ${size}px; left: ${left}%; animation-duration: ${dur}s; animation-delay: ${delay}s; opacity: 0;`;
+  canvasDiv.appendChild(el);
+  setTimeout(() => el.remove(), (dur + delay + 0.5) * 1000);
+}
+setInterval(spawnFallingEmoji, 350);
+for (let i = 0; i < 18; i++) setTimeout(spawnFallingEmoji, i * 180);
+
+/* Keyframe animations missing in SVG style, re-add required keyframes */
+const styleSheet = document.createElement("style");
+styleSheet.textContent = `
+  @keyframes shimmer { 0%,100% { opacity: 0.08; } 50% { opacity: 0.18; } }
+  @keyframes gentleFloat { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
+  @keyframes slowRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes slowRotateRev { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+`;
+document.head.appendChild(styleSheet);
+
+/* CARDS DATA */
+const allCards = [
+  { who:'both',  icon:'🚌', label:'Our bus days',        back:'Two whole years, same seats, same chaos. That bus was our little world — and I wouldn\'t trade a single bumpy ride.' },
+  { who:'ammu',  icon:'☀️', label:'Your warm energy',    back:'Ammu, you make every ordinary moment feel like it matters. Your warmth is the kind that stays with people forever.' },
+  { who:'mochi', icon:'✨', label:'Your spark',           back:'Mochi, you have this electric energy that makes everything more fun. Being around you feels like an adventure.' },
+  { who:'both',  icon:'⏰', label:'The long bus rides',  back:'We could\'ve been strangers. Instead, those long rides turned us into something much better — sisters.' },
+  { who:'ammu',  icon:'👂', label:'How she listens',     back:'Ammu, you actually hear people. Not just words — you hear what\'s underneath. That\'s rare and beautiful.' },
+  { who:'mochi', icon:'😄', label:'Her silly side',      back:'Mochi, your sense of humour could fix a bad day in thirty seconds flat. You have no idea how much that gift matters.' },
+  { who:'both',  icon:'💛', label:'Sisters by choice',   back:'We didn\'t share a home, but we chose each other. That kind of bond is stronger than blood.' },
+  { who:'ammu',  icon:'🛡️', label:'Her quiet strength',  back:'Ammu, you handle hard things with a grace I admire more than you know. You make strength look gentle.' },
+  { who:'mochi', icon:'⚡', label:'Her wild ideas',      back:'Mochi, your brain goes places nobody else\'s does. Half your ideas are chaotic genius — and I\'m here for all of them.' },
+  { who:'both',  icon:'🌅', label:'Mornings on the bus', back:'Half-asleep, backpacks squished — those quiet morning rides were our thing. I still smile thinking about them.' },
+  { who:'ammu',  icon:'♾️', label:'Simply Ammu',         back:'Not for anything specific. Just for being you, exactly as you are. That\'s enough. More than enough.' },
+  { who:'mochi', icon:'🌟', label:'Simply Mochi',        back:'The real you — the loud, funny, caring, wonderfully weird you — is someone I\'m so glad exists in my life.' },
+  { who:'both',  icon:'🏡', label:'You feel like home',  back:'Wherever the three of us end up, this friendship will always feel like home to me.' },
+];
+
+let currentFilter = 'both';
+let visibleCards = [];
+let openedCount = 0;
+
+function openSurprise() {
+  const bow = document.getElementById('bowEmoji');
+  bow.classList.add('pop-bow');
+  bow.textContent = '🎉';
+  setTimeout(() => {
+    document.getElementById('surpriseLanding').style.display = 'none';
+    const mainPage = document.getElementById('mainPage');
+    mainPage.style.display = 'block';
+    mainPage.classList.add('reveal-anim');
+    filterCards('both');
+  }, 520);
+}
+
+function filterCards(who) {
+  currentFilter = who;
+  ['both','ammu','mochi'].forEach(w => {
+    const btn = document.getElementById('tab-'+w);
+    if(btn) btn.className = 'tab';
+  });
+  const activeBtn = document.getElementById('tab-'+who);
+  if(activeBtn) activeBtn.className = `tab active-${who}`;
+  renderCards();
+}
+
+function renderCards() {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  visibleCards = currentFilter === 'both' ? [...allCards] : allCards.filter(r => r.who === currentFilter || r.who === 'both');
+  openedCount = 0;
+  document.getElementById('total').textContent = visibleCards.length;
+  document.getElementById('opened').textContent = 0;
+  document.getElementById('allMsg').style.display = 'none';
+
+  visibleCards.forEach((card, idx) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'card-wrap';
+    const backClass = card.who === 'ammu' ? 'back-ammu' : (card.who === 'mochi' ? 'back-mochi' : 'back-both');
+    const whoLabel = card.who === 'ammu' ? 'Ammu' : (card.who === 'mochi' ? 'Mochi' : 'Both');
+    const badgeClass = card.who === 'ammu' ? 'badge-ammu' : (card.who === 'mochi' ? 'badge-mochi' : 'badge-both');
+    const heart = card.who === 'ammu' ? '💗' : (card.who === 'mochi' ? '💜' : '💚');
+    wrap.innerHTML = `
+      <div class="card-inner">
+        <div class="card-front">
+          <p class="card-num">No. ${String(idx+1).padStart(2,'0')}</p>
+          <span class="card-icon">${card.icon}</span>
+          <p class="card-label">${card.label}</p>
+        </div>
+        <div class="card-back ${backClass}">
+          <p class="who-badge ${badgeClass}">${whoLabel}</p>
+          <p class="card-back-text">${card.back}</p>
+          <p class="back-heart">${heart}</p>
+        </div>
+      </div>`;
+    wrap.addEventListener('click', (e) => flipCard(wrap));
+    grid.appendChild(wrap);
+  });
+}
+
+function flipCard(wrapElem) {
+  if (wrapElem.classList.contains('flipped')) return;
+  wrapElem.classList.add('flipped');
+  openedCount++;
+  document.getElementById('opened').textContent = openedCount;
+  spawnHeartsFromCard(wrapElem);
+  if (openedCount === visibleCards.length) {
+    setTimeout(() => {
+      const allMsgDiv = document.getElementById('allMsg');
+      if(allMsgDiv) allMsgDiv.style.display = 'block';
+    }, 400);
+  }
+}
+
+function spawnHeartsFromCard(cardWrap) {
+  const main = document.getElementById('mainPage');
+  const rectMain = main.getBoundingClientRect();
+  const rectCard = cardWrap.getBoundingClientRect();
+  const hearts = ['💗','💜','💚','✨','🌸','🌺','🦋','💫','🌼','💕'];
+  for(let i=0; i<6; i++) {
+    const heartSpan = document.createElement('span');
+    heartSpan.className = 'fheart';
+    heartSpan.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+    heartSpan.style.left = (rectCard.left - rectMain.left + Math.random() * rectCard.width) + 'px';
+    heartSpan.style.top = (rectCard.top - rectMain.top + 20) + 'px';
+    heartSpan.style.animationDelay = (i*0.08) + 's';
+    main.appendChild(heartSpan);
+    setTimeout(() => heartSpan.remove(), 2200);
+  }
+}
+
+function shuffleAll() {
+  let arr = currentFilter === 'both' ? [...allCards] : allCards.filter(r => r.who === currentFilter || r.who === 'both');
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  visibleCards = arr;
+  renderCards();
+}
+
+function openAll() {
+  document.querySelectorAll('.card-wrap').forEach(w => {
+    if (!w.classList.contains('flipped')) {
+      w.classList.add('flipped');
+      openedCount++;
+    }
+  });
+  document.getElementById('opened').textContent = openedCount;
+  document.getElementById('allMsg').style.display = 'block';
+}
+
+function resetAll() { renderCards(); }
+</script>
+</body>
+</html>
